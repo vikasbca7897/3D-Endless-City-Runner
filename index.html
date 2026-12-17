@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D City Road Runner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CONTROLS CENTER POSITION */
+        .controls {
+            position: fixed !important;
+            bottom: 30px !important;
+
+            left: 50% !important;
+            right: auto !important;
+
+            width: max-content !important;
+
+            transform: translateX(-50%) !important;
+
+            display: flex !important;
+            flex-direction: row !important;
+
+            justify-content: center !important;
+            align-items: center !important;
+
+            gap: 22px !important;
+
+            padding: 0 !important;
+            margin: 0 !important;
+
+            background: transparent !important;
+
+            z-index: 1000 !important;
+            pointer-events: none;
+        }
+
+        /* CONTROL BUTTONS */
+        .controls button {
+            width: 65px !important;
+            height: 65px !important;
+
+            min-width: 65px;
+            min-height: 65px;
+
+            margin: 0 !important;
+            padding: 0 !important;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 50%;
+            border: 3px solid white;
+
+            background: rgba(124, 58, 237, 0.9);
+            color: white;
+
+            font-size: 30px;
+            font-weight: bold;
+
+            pointer-events: auto;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        /* JUMP BUTTON */
+        #jumpBtn {
+            width: 75px !important;
+            height: 75px !important;
+
+            min-width: 75px;
+            min-height: 75px;
+
+            background: rgba(0, 150, 255, 0.95);
+            font-size: 36px;
+        }
+
+        /* BUTTON PRESS */
+        .controls button:active {
+            transform: scale(0.88);
+            background: #00bfff;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .controls {
+                bottom: 35px !important;
+                gap: 18px !important;
+            }
+
+            .controls button {
+                width: 58px !important;
+                height: 58px !important;
+                min-width: 58px;
+                min-height: 58px;
+                font-size: 26px;
+            }
+
+            #jumpBtn {
+                width: 70px !important;
+                height: 70px !important;
+                min-width: 70px;
+                min-height: 70px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="gameUI">
+
+        <!-- SCORE BAR -->
+        <div class="top-bar">
+
+            <div class="box">
+                SCORE: <span id="score">0</span>
+            </div>
+
+            <div class="box">
+                COINS: <span id="coins">0</span>
+            </div>
+
+        </div>
+
+        <!-- START SCREEN -->
+        <div id="message">
+
+            <h1>🏃 CITY RUNNER 3D</h1>
+
+            <p>Press START to Play</p>
+
+            <button id="startBtn">START GAME</button>
+
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="gameOver" class="hidden">
+
+            <h1>GAME OVER</h1>
+
+            <p>
+                Your Score:
+                <span id="finalScore">0</span>
+            </p>
+
+            <button id="restartBtn">PLAY AGAIN</button>
+
+        </div>
+
+        <!-- TOUCH CONTROLS -->
+        <div class="controls">
+
+            <button id="leftBtn" type="button" aria-label="Move Left">⬅</button>
+
+            <button id="jumpBtn" type="button" aria-label="Jump">⬆</button>
+
+            <button id="rightBtn" type="button" aria-label="Move Right">➡</button>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>

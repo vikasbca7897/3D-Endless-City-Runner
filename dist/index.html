@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>3D City Road Runner</title>
+
+
+    <style>.controls{pointer-events:none;z-index:1000!important;background:0 0!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:22px!important;width:max-content!important;margin:0!important;padding:0!important;display:flex!important;position:fixed!important;bottom:30px!important;left:50%!important;right:auto!important;transform:translate(-50%)!important}.controls button{color:#fff;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#7c3aede6;border:3px solid #fff;border-radius:50%;justify-content:center;align-items:center;min-width:65px;min-height:65px;font-size:30px;font-weight:700;display:flex;box-shadow:0 5px 15px #0000004d;width:65px!important;height:65px!important;margin:0!important;padding:0!important}#jumpBtn{background:#0096fff2;min-width:75px;min-height:75px;font-size:36px;width:75px!important;height:75px!important}.controls button:active{background:#00bfff;transform:scale(.88)}@media (width<=600px){.controls{gap:18px!important;bottom:35px!important}.controls button{min-width:58px;min-height:58px;font-size:26px;width:58px!important;height:58px!important}#jumpBtn{min-width:70px;min-height:70px;width:70px!important;height:70px!important}}</style>
+  <script type="module" crossorigin src="/assets/index-D5WlLuL8.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DgUxGf1a.css">
+</head>
+
+<body>
+
+    <div id="gameUI">
+
+        <!-- SCORE BAR -->
+        <div class="top-bar">
+
+            <div class="box">
+                SCORE: <span id="score">0</span>
+            </div>
+
+            <div class="box">
+                COINS: <span id="coins">0</span>
+            </div>
+
+        </div>
+
+        <!-- START SCREEN -->
+        <div id="message">
+
+            <h1>🏃 CITY RUNNER 3D</h1>
+
+            <p>Press START to Play</p>
+
+            <button id="startBtn">START GAME</button>
+
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="gameOver" class="hidden">
+
+            <h1>GAME OVER</h1>
+
+            <p>
+                Your Score:
+                <span id="finalScore">0</span>
+            </p>
+
+            <button id="restartBtn">PLAY AGAIN</button>
+
+        </div>
+
+        <!-- TOUCH CONTROLS -->
+        <div class="controls">
+
+            <button id="leftBtn" type="button" aria-label="Move Left">⬅</button>
+
+            <button id="jumpBtn" type="button" aria-label="Jump">⬆</button>
+
+            <button id="rightBtn" type="button" aria-label="Move Right">➡</button>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>
